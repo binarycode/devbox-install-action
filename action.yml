@@ -144,10 +144,11 @@ runs:
 
     - name: Install nix
       if: inputs.skip-nix-installation == 'false'
-      uses: DeterminateSystems/nix-installer-action@786fff0690178f1234e4e1fe9b536e94f5433196  # v20
+      uses: akar1ngo/nix-installer-action@8d025aad93f9c33ed4eb9256ab303e1283f99ef0
       with:
         logger: pretty
         extra-conf: experimental-features = ca-derivations fetch-closure
+        timeout: 30000
 
     - name: Get nix version
       shell: bash
